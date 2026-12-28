@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>P3C shopping cart</title>
-<meta name="claude:search" content="Shopping cart checklist for a Bambu Lab P3C 3D printer: filament, dryer, storage bags, glue and pins. Change quantities, tick off what is bought, and see a running total with coupon and tax. Colorful filament spools across the top.">
+<meta name="claude:search" content="Shopping cart checklist for a Bambu Lab P3C 3D printer: 11 everyday filament rolls from the bulk sale, plus a dryer, storage bags and glue. Change quantities, tick off what is bought, and see a running total with the free roll and tax. Colorful filament spools across the top.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a1a);--ink:light-dark(#201e1e,#f6f1e9);--soft:light-dark(#625c5a,#b9b0aa);--line:light-dark(#ded8d2,#423d3b);--red:light-dark(#c22f2f,#ff8a7c)}
@@ -32,32 +32,32 @@ button{font:inherit;min-width:44px;height:44px;border:1px solid var(--line);bord
 .tot button{border-color:#fff;padding:0 14px}
 @media(max-width:600px){.i{grid-template-columns:44px minmax(0,1fr)}.r{grid-column:2}.r b{margin-left:auto}}
 </style></head><body>
-<header><div class="in"><h1>P3C shopping cart</h1><p>Filament and supplies for your printer and the Bucs hand. Open each link, add it to that store's cart, then tick it off here.</p><div class="sp" id="sp"></div></div></header>
+<header><div class="in"><h1>P3C shopping cart</h1><p>Eleven everyday rolls for the things you will actually make. Open each link, add it to that store's cart, then tick it off here.</p><div class="sp" id="sp"></div></div></header>
 <main class="in" style="padding-top:0"><div id="list"></div></main>
 <section class="tot"><div class="in" id="tot"></div></section>
 <script>{
-const B='https://us.store.bambulab.com/products/',M=B+'pla-matte';
-const items=[
-['or','b','PLA Matte, Mandarin Orange (11300)','1 kg with spool. Main hand color.',22.99,M],
-['rd','b','PLA Matte, Scarlet Red (11200)','1 kg with spool. Stripes and bands.',22.99,M],
-['iv','b','PLA Matte, Ivory White (11100)','1 kg with spool. Stripes and lettering.',22.99,M],
-['ch','b','PLA Matte, Charcoal (11101)','1 kg with spool. Pedestal.',22.99,M],
-['pt','b','PETG Basic, Black (30101)','1 kg with spool. Tougher functional parts.',22.99,B+'petg-basic'],
-['su','b','Support for PLA (New Version)','0.5 kg. Use only where supports touch. An older listing showed it on sale at $13.79.',22.99,B+'support-for-pla-new'],
-['gl','b','Glue stick for build plate','One stick. Helps PETG release.',3.99,B+'glue-stick-for-build-plate'],
-['dr','o','SUNLU FilaDryer S2','Standalone dryer. Costs less than the AMS 3P dryer.',45.99,'https://store.sunlu.com/products/new-version-sunlu-filadryer-s2'],
-['bg','o','Vacuum filament bags with pump and desiccant','Any kit that fits 1 kg spools. $16 is my estimate.',16,'https://www.amazon.com/s?k=3d+printer+filament+vacuum+storage+bags+pump+desiccant'],
-['pn','o','Steel dowel pins, 4 × 60 mm','Pack of 25; the hand needs 2. Shipping may exceed the price, so try a local hardware store.',3.65,'https://www.zoro.com/i/G3424438/']];
+const B='https://us.store.bambulab.com/products/',M=B+'pla-matte',P=B+'petg-basic';
+const F=22.99,items=[
+['ch','b','PLA Matte, Charcoal (11101)','Your default: organizers, stands, wall mounts, tool holders.',10.39,M,3],
+['iv','b','PLA Matte, Ivory White (11100)','Home items, signs, lettering, anything you want to paint.',10.39,M,2],
+['gy','b','PLA Matte, any neutral gray','Prototypes and household parts. Hides layer lines well.',10.39,M,1],
+['rd','b','PLA Matte, Scarlet Red (11200)','The one accent color: labels, logos, gifts.',10.39,M,1],
+['pt','b','PETG Basic, Black (30101)','Brackets, hooks, clips, garage and car-trunk parts.',9.09,P,2],
+['pw','b','PETG Basic, White','Bathroom, kitchen and laundry fixtures. Also works as support for PLA.',9.09,P,1],
+['pg','b','PETG Basic, Gray','Repair parts, tool mounts, cable management.',9.09,P,1],
+['gl','x','Glue stick for build plate','One stick. Helps PETG release.',3.99,B+'glue-stick-for-build-plate',1],
+['dr','o','SUNLU FilaDryer S2','Standalone dryer. You will use it with every roll you own.',45.99,'https://store.sunlu.com/products/new-version-sunlu-filadryer-s2',1],
+['bg','o','Vacuum filament bags with pump and desiccant','Any kit that fits 1 kg spools. $16 is my estimate.',16,'https://www.amazon.com/s?k=3d+printer+filament+vacuum+storage+bags+pump+desiccant',1]];
 let s={};try{s=JSON.parse(localStorage.p3c||'{}')}catch(e){}
-const q=k=>s[k]?.q??1,$=n=>'$'+n.toFixed(2),el=i=>document.getElementById(i);
-el('sp').innerHTML=[['Orange','#ed7a35'],['Scarlet','#c93232'],['Ivory','#fff8ea'],['Charcoal','#2d2b2b']].map(([n,c])=>`<div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#201e1e"/><circle cx="50" cy="50" r="41" fill="${c}"/>${[37,33,29,25].map(r=>`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#0003"/>`).join('')}<circle cx="50" cy="50" r="20" fill="#201e1e"/><circle cx="50" cy="50" r="11" fill="#f79a5e"/></svg>${n}</div>`).join('');
+const q=k=>s[k]?.n??items.find(i=>i[0]==k)[6],rolls=()=>items.filter(i=>i[1]=='b').reduce((a,i)=>a+q(i[0]),0),pr=i=>i[1]=='b'&&rolls()<10?F:i[4],$=n=>'$'+n.toFixed(2),el=i=>document.getElementById(i);
+el('sp').innerHTML=[['Black','#2d2b2b'],['White','#fff8ea'],['Gray','#96989a'],['Red','#c93232']].map(([n,c])=>`<div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#201e1e"/><circle cx="50" cy="50" r="41" fill="${c}"/>${[37,33,29,25].map(r=>`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#0003"/>`).join('')}<circle cx="50" cy="50" r="20" fill="#201e1e"/><circle cx="50" cy="50" r="11" fill="#f79a5e"/></svg>${n}</div>`).join('');
 const draw=()=>{
-el('list').innerHTML=[['b','Bambu Lab store','Choose “filament with spool”, not refill. You only have 4 spare spools.'],['o','Other stores','Not covered by your Bambu coupon.']].map(([g,t,n])=>`<h2>${t}</h2><p class="n">${n}</p>`+items.filter(i=>i[1]==g).map(([k,,t,d,p,u])=>`<div class="i ${s[k]?.d?'done':''}"><input type="checkbox" id="c-${k}" data-k="${k}" aria-label="Bought: ${t}" ${s[k]?.d?'checked':''}><div><a href="${u}" target="_blank" rel="noopener">${t}</a><small>${d}</small></div><div class="r"><button id="m-${k}" data-k="${k}" data-v="-1" aria-label="Fewer: ${t}">−</button><output>${q(k)}</output><button id="p-${k}" data-k="${k}" data-v="1" aria-label="More: ${t}">+</button><b>${$(p*q(k))}</b></div></div>`).join('')).join('');
-const sum=g=>items.filter(i=>i[1]==g).reduce((a,i)=>a+i[4]*q(i[0]),0),b=sum('b'),o=sum('o'),c=Math.min(25,b),x=(b-c+o)*.07;
-el('tot').innerHTML=[['Bambu Lab store',$(b)],['Bambu coupon','−'+$(c)],['Other stores',$(o)],['Estimated 7% tax',$(x)]].map(([a,v])=>`<div><span>${a}</span><span>${v}</span></div>`).join('')+`<div class="g"><span>Estimate</span><span>${$(b-c+o+x)}</span></div><p>Your coupon code is in the email from Bambu Lab. Use it by January 22. One use only.</p><p>Prices came from search listings on December 28, 2026, and some were older. Confirm them at checkout. Shipping is not included.</p>`;
+el('list').innerHTML=[['b',`Filament: ${rolls()} roll${rolls()==1?'':'s'}`,rolls()>10?'Sale price, with one roll free. Each is 1 kg. Get at least 7 with spools.':rolls()==10?'Sale price reached. Add one more roll to get it free.':'Under 10 rolls, so these are full prices.'],['x','Also from Bambu Lab','Add it to the same order.'],['o','Other stores','Order these separately.']].map(([g,t,n])=>`<h2>${t}</h2><p class="n">${n}</p>`+items.filter(i=>i[1]==g).map(i=>[...i.slice(0,4),pr(i),i[5]]).map(([k,,t,d,p,u])=>`<div class="i ${s[k]?.d?'done':''}"><input type="checkbox" id="c-${k}" data-k="${k}" aria-label="Bought: ${t}" ${s[k]?.d?'checked':''}><div><a href="${u}" target="_blank" rel="noopener">${t}</a><small>${d}</small></div><div class="r"><button id="m-${k}" data-k="${k}" data-v="-1" aria-label="Fewer: ${t}">−</button><output>${q(k)}</output><button id="p-${k}" data-k="${k}" data-v="1" aria-label="More: ${t}">+</button><b>${$(p*q(k))}</b></div></div>`).join('')).join('');
+const sum=g=>items.filter(i=>i[1]==g).reduce((a,i)=>a+pr(i)*q(i[0]),0),b=sum('b')+sum('x'),o=sum('o'),c=rolls()>10?Math.min(...items.filter(i=>i[1]=='b'&&q(i[0])).map(pr)):0,x=(b-c+o)*.07;
+el('tot').innerHTML=[['Bambu Lab store',$(b)],['Free roll (cheapest)','−'+$(c)],['Other stores',$(o)],['Estimated 7% tax',$(x)]].map(([a,v])=>`<div><span>${a}</span><span>${v}</span></div>`).join('')+`<div class="g"><span>Estimate</span><span>${$(b-c+o+x)}</span></div><p>Your $25 coupon code is in the email from Bambu Lab. Try it at checkout by January 22. It may not combine with the bulk sale, so it is not counted here.</p><p>Roll prices are estimates: $10.39 for PLA Matte and $9.09 for PETG, from Bambu sale listings. Spools or colors may cost more. Confirm at checkout. Shipping is not included.</p>`;
 };
 const save=(k,o,id)=>{s[k]={...s[k],...o};try{localStorage.p3c=JSON.stringify(s)}catch(e){}draw();el(id)?.focus()};
-el('list').addEventListener('click',e=>{const t=e.target.closest('button');if(t)save(t.dataset.k,{q:Math.max(0,Math.min(20,q(t.dataset.k)+ +t.dataset.v))},t.id)});
+el('list').addEventListener('click',e=>{const t=e.target.closest('button');if(t)save(t.dataset.k,{n:Math.max(0,Math.min(20,q(t.dataset.k)+ +t.dataset.v))},t.id)});
 el('list').addEventListener('change',e=>save(e.target.dataset.k,{d:e.target.checked},e.target.id));
 draw();
 }</script></body></html>
